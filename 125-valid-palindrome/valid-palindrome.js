@@ -5,11 +5,12 @@
 var isPalindrome = function(s) {
     let str = "";
     for(let i=0;i<s.length;i++){
-        if (s.charCodeAt(i)>=65 && s.charCodeAt(i)<=90){
-            str+=s[i].toUpperCase();
-        }if(s.charCodeAt(i)>=97 && s.charCodeAt(i)<=122){
-            str+=s[i].toUpperCase();
-        }if(s.charCodeAt(i)>=48 && s.charCodeAt(i)<=57){
+        let ascii = s.charCodeAt(i);
+
+        if ((ascii>=65 && ascii<=90) || 
+            (ascii>=97 && ascii<=122)||
+            (ascii>=48 && ascii<=57)
+            ){
             str+=s[i].toUpperCase();
         }
     }
