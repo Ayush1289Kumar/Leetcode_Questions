@@ -3,29 +3,37 @@
  * @return {boolean}
  */
 var isPalindrome = function(s) {
-    let str = "";
-    for(let i=0;i<s.length;i++){
-        let ascii = s.charCodeAt(i);
-
-        if ((ascii>=65 && ascii<=90) || 
-            (ascii>=97 && ascii<=122)||
-            (ascii>=48 && ascii<=57)
-            ){
-            str+=s[i].toUpperCase();
-        }
-    }
-
     let left = 0;
-    let right = str.length -1;
+    let right = s.length -1;
 
-    while(left <= right){
-        if(str[left] !== str[right]){
+    while(left < right){
+        let l = s.charCodeAt(left);
+        let r = s.charCodeAt(right);
+
+        // if l or r not an alphanumeric skipping it.
+
+        if (!((l >= 65 && l <= 90) ||
+             (l >= 97 && l <= 122)||
+             (l >= 48 && l <= 57))) {
+                left++;
+                continue;
+             }
+        if (!((r >= 65 && r <= 90) ||
+             (r >= 97 && r <= 122)||
+             (r >= 48 && r <= 57))) {
+                right--;
+                continue;
+             }
+
+        // comparing and checking character non case sensitive
+        if (s[left].toUpperCase() !== s[right].toUpperCase()){
             return false;
         }
+
         left++;
         right--;
     }
 
     return true;
-
+    
 };
