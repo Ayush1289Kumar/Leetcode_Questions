@@ -3,16 +3,19 @@
  * @return {number}
  */
 var removeDuplicates = function(nums) {
-    let start = 1;
+    let alloted = 1;
     let curr = 2;
+    let n = nums.length;
 
-    while (curr < nums.length){
-
-        if (nums[curr] != nums[start-1]){
-            start++;
-            nums[start] = nums[curr];
+    while (curr < n){
+        if (nums[curr] === nums[alloted-1]){
+            curr++;
+        }else{
+            nums[++alloted] = nums[curr];
+            curr++;
         }
-        curr++;
     }
-    return start+1;
+
+    return alloted+1;
+
 };
