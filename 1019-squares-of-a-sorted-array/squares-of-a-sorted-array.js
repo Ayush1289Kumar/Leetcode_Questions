@@ -3,25 +3,34 @@
  * @return {number[]}
  */
 var sortedSquares = function(nums) {
-    let left = 0;
-    let right = nums.length -1;
-    let index = nums.length -1;
+    let negative = nums.filter(e=> e<0);
+    negative = negative.map(e=> e*e);
+    negative.reverse();
+    let positive = nums.filter(e=> e>=0);
+    positive = positive.map(e=> e*e);
 
-    let ans = new Array(nums.length);
+    let ans = [];
+    let m = negative.length;
+    let n = positive.length;
 
-    while (left <= right){
-        let leftSq = nums[left]*nums[left];
-        let rightSq = nums[right]*nums[right];
+    let p1 = p2 = 0;
 
-        if (leftSq>rightSq){
-            ans[index] = leftSq;
-            left++;
+    while (p1 < m && p2 < n ){
+        if (negative[p1] < positive[p2]){
+            ans.push(negative[p1]);
+            p1++;
+        }else{
+            ans.push(positive[p2]);
+            p2++;
         }
-        else{
-            ans[index] = rightSq;
-            right--;
-        }
-        index--;
+    }
+    while (p1 < m){
+        ans.push(negative[p1]);
+        p1++;
+    }
+    while (p2 < n){
+        ans.push(positive[p2]);
+        p2++;
     }
 
     return ans;
